@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      font-family: 'Poppins', sans-serif;
+      color: white;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #ff6f61;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4b3e;
+    }
+
+    .clock {
+      margin-top: 30px;
+      font-size: 48px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <h1>🌍 World Clock</h1>
+  <input type="text" id="countryInput" placeholder="Enter country (e.g. India)">
+  <button onclick="showClock()">Show Time</button>
+
+  <div class="clock" id="clock">--:--:--</div>
+
+  <script>
+    let interval;
+
+    function showClock() {
+      clearInterval(interval); // stop previous clock
+
+      const country = document.getElementById("countryInput").value.trim().toLowerCase();
+
+      // Map countries to time zones (basic list for demo)
+      const timeZones = {
+        "india": "Asia/Kolkata",
+        "usa": "America/New_York",
+        "uk": "Europe/London",
+        "japan": "Asia/Tokyo",
+        "australia": "Australia/Sydney",
+        "canada": "America/Toronto",
+        "germany": "Europe/Berlin",
+        "brazil": "America/Sao_Paulo"
+      };
+
+      const tz = timeZones[country];
+      if (!tz) {
+        document.getElementById("clock").textContent = "❌ Country not found in list";
+        return;
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const options = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: tz };
+        const timeString = new Intl.DateTimeFormat("en-US", options).format(now);
+        document.getElementById("clock").textContent = timeString;
+      }
+
+      updateClock();
+      interval = setInterval(updateClock, 1000);
+    }
+  </script>
+</body>
+</html>
